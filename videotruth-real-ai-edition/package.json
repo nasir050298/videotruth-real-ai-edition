@@ -1,0 +1,15 @@
+{
+  "name": "videotruth-real-ai-edition",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack real AI deepfake video detection and forensics dashboard using React, Express, FastAPI, Hugging Face, and frame-level inference.",
+  "scripts": {
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev": "concurrently -n AI,API,WEB -c magenta,cyan,green \"cd ai-service && python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

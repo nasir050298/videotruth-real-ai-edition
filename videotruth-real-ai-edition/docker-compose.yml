@@ -1,0 +1,15 @@
+services:
+  ai-service:
+    build: ./ai-service
+    ports:
+      - "8000:8000"
+    environment:
+      - VIDEO_FRAME_MODEL_ID=dima806/deepfake_vs_real_image_detection
+  api:
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      - AI_SERVICE_URL=http://ai-service:8000
+    depends_on:
+      - ai-service
